@@ -1,0 +1,68 @@
+import { Component } from "@angular/core";
+
+export interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+}
+
+@Component({
+  selector: 'product-app',
+  template: `
+    <div *ngIf="page === 'list'">
+      <h1>Products</h1>
+      <ul>
+        <li *ngFor="let product of products" (click)="goToDetails(product)">
+          {{ product.name }} - {{ product.price }}
+        </li>
+      </ul>
+
+      <button (click)="addSampleProduct()">Add Product</button>
+      <button (click)="directAdd()">Direct Add</button>
+      <button (click)="removeFirst()">Remove First</button>
+    </div>
+
+    <div *ngIf="page === 'details'">
+      <h2>Product Details</h2>
+      <div>{{ selectedProduct.name }}</div>
+      <div>{{ selectedProduct.description }}</div>
+      <div>{{ selectedProduct.price }}</div>
+      <button (click)="goBack()">Back</button>
+    </div>
+  `
+})
+export class ProductAppComponent {
+
+  // --- state declarations ---
+  state products: Product[] = [];
+  state selectedProduct: Product;
+  state page: string = "list";
+
+  // --- state mutations and navigation ---
+  addSampleProduct(): void {
+    products.push({ id: 1, name: "Sample", description: "Demo product", price: 9.99 }); // state_mutation
+    GO_TO page = "list"; // navigation_statement
+  }
+
+  directAdd(): void {
+    products.push({ id: 2, name: "DirectAdd", description: "Added inline", price: 19.99 }); // state_mutation
+  }
+
+  removeFirst(): void {
+    products.splice(0, 1); // state_mutation
+  }
+
+  selectProduct(product: Product): void {
+    selectedProduct = product; // state_mutation
+    GO_TO page = "details"; // navigation_statement
+  }
+
+  goBack(): void {
+    GO_TO page = "list"; // navigation_statement
+  }
+
+  render(): void {
+    // render logic handled by codegen
+  }
+}

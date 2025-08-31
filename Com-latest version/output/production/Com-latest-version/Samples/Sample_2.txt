@@ -1,0 +1,74 @@
+import { Component } from "@angular/core";
+
+export interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+
+}
+export class ProductAppComponent {
+  let products: Product[] = [{ id: 1, name: "Sample", description: "Demo product", price: 9.99 },{ id: 1, name: "Sample3", description: "Demo product", price: 5.99 },{ id: 1, name: "Sample2", description: "Demo product", price: 500 }];
+  let selectedProduct: Product;
+  let page: string = "list";
+
+
+goToDetails(product){}
+  addSampleProduct(): void {
+ name = prompt("Enter product name:");
+ priceInput = prompt("Enter product price:");
+ price = parseFloat(priceInput);
+newProduct = {id: 1, name: name, description: "User added", price: price};
+products.push(newProduct);
+  }
+
+
+  remove(): void {
+    indexInput = prompt("Enter the index of the product to remove (starting from 0):");
+    index = parseInt(indexInput);
+    products.splice(index, 1);
+
+  }
+
+  selectProduct(product: Product): void {
+    selectedProduct = product;
+     page = "details";
+  }
+ edit(): void {
+
+  }
+
+  goBack(): void {
+     page = "list";
+  }
+
+
+}
+@Component({
+  selector: 'product-app',
+  template: `
+    <div *ngIf="page === 'list'">
+      <h1>Products</h1>
+      <ul>
+        <li *ngFor="let product of products" (click)="goToDetails(product)">
+          <p>{{ product.name}} - {{ product.price }}-{{product.description}}</p>
+
+        </li>
+      </ul>
+
+      <button (click)="addSampleProduct()">Add Product</button>
+      <button (click)="edit()">Edit Product</button>
+      <button (click)="remove()">Remove</button>
+
+    </div>
+
+    <div *ngIf="page === 'details'">
+      <h2>Product Details</h2>
+      <div>{{ selectedProduct.name }}</div>
+      <div>{{ selectedProduct.description }}</div>
+      <div>{{ selectedProduct.price }}</div>
+      <button (click)="goBack()">Back</button>
+    </div>
+  `
+})
+

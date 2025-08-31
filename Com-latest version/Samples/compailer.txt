@@ -1,0 +1,93 @@
+import { Component } from "@angular/core";
+
+export interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+}
+export class ProductAppComponent {
+  let selectedProduct: Product;
+  let page: string = "list";
+
+  let products = select(products$);
+
+  addSampleProduct(): void {
+     name = prompt("Enter product name:");
+     priceInput = prompt("Enter the product price:");
+   price = parseFloat(priceInput);
+    newProduct = { id: 1, name, description: "User added", price };
+    dispatch('addProduct', newProduct);
+  }
+
+  remove(): void {
+    const indexInput = prompt("Enter the index of the product to remove (starting from 0):");
+    const index = parseInt(indexInput);
+    dispatch('removeProduct', index);
+  }
+
+  selectProduct(product: Product): void {
+    this.selectedProduct = product;
+    this.page = "details";
+  }
+
+  goBack(): void {
+    this.page = "list";
+  }
+}
+store ProductStore {
+  state {
+    products = [
+      { id: 1, name: "Sample", description: "Demo product", price: 9.99 },
+      { id: 2, name: "Sample3", description: "Demo product", price: 5.99 },
+      { id: 3, name: "Sample2", description: "Demo product", price: 500 }
+    ];
+  }
+
+  actions {
+    addProduct = (product1) => { return product1; },
+    removeProduct = (index) => { return index; };
+  }
+
+  reducer {
+    addProduct: (s, p) => {
+      return { products: s.products.concat([p]) };
+    },
+    removeProduct: (s, i) => {
+      newProducts = [s.products];
+      newProducts.splice(i, 1);
+      return { products: newProducts };
+    },
+  }
+
+  selectors {
+    products$ = (s) => { return s.products; },
+  }
+}
+@Component({
+  selector: 'product-app',
+  template: `
+    <div *ngIf="page === 'list'">
+      <h1>Products</h1>
+      <ul>
+        <li *ngFor="let product of products" (click)="goToDetails(product)">
+          {{ product.name}} - {{ product.price }}
+        </li>
+      </ul>
+
+      <button (click)="addSampleProduct()">Add Product</button>
+      <button (click)="edit()">Edit Product</button>
+      <button (click)="remove()">Remove</button>
+
+    </div>
+
+    <div *ngIf="page === 'details'">
+      <h2>Product Details</h2>
+      <div>{{ selectedProduct.name }}</div>
+      <div>{{ selectedProduct.description }}</div>
+      <div>{{ selectedProduct.price }}</div>
+      <button (click)="goBack()">Back</button>
+    </div>
+  `
+})
+
